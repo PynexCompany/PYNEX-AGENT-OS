@@ -25,7 +25,7 @@ jobs:
 
       - name: Merge files into repository root
         run: |
-          rsync -av output/ ./
+          rsync -av --exclude='.github/' output/ ./
 
       - name: Remove ZIP and temporary files
         run: |
