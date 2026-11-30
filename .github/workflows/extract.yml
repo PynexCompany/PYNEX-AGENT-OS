@@ -1,0 +1,40 @@
+
+name: Extract PYNEX AGENT OS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p extracted
+          unzip -o "project.zip" -d extracted
+
+      - name: Move project files to root
+        run: |
+          shopt -s dotglob
+          find extracted -mindepth 1 -maxdepth 1 -exec mv -t . -- {} +
+
+      - name: Remove ZIP
+        run: rm -f "project.zip"
+
+      - name: Cleanup
+        run: rm -rf extracted
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract PYNEX AGENT OS"
+          git push
