@@ -1,0 +1,41 @@
+/* PYNEX AGENT-OS visual identity layer. Kept separate from upstream UI styles. */
+:root {
+  --accent: #4f8cff;
+  --accent2: #22c7c3;
+  --accent-ink: #a9caff;
+  --accent2-ink: #91ece8;
+  --accent-solid: #3478ed;
+  --accent-wash: rgba(79, 140, 255, .09);
+  --accent-wash-2: rgba(79, 140, 255, .15);
+  --accent-line: rgba(79, 140, 255, .36);
+  --accent-ring: 0 0 20px rgba(79, 140, 255, .22);
+}
+:root[data-theme="light"] {
+  --accent: #225fc7;
+  --accent2: #078e91;
+  --accent-ink: #174a9d;
+  --accent2-ink: #087477;
+  --accent-solid: #225fc7;
+  --accent-wash: rgba(34, 95, 199, .07);
+  --accent-wash-2: rgba(34, 95, 199, .12);
+  --accent-line: rgba(34, 95, 199, .28);
+  --accent-ring: 0 0 18px rgba(34, 95, 199, .15);
+}
+.brand { gap: 9px; }
+.brand-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(145deg, #14294b, #0b1425);
+  box-shadow: 0 0 0 1px rgba(100, 160, 255, .28), 0 5px 16px rgba(0, 0, 0, .22);
+  overflow: hidden;
+}
+.brand-icon img { width: 27px !important; height: 27px !important; border-radius: 7px !important; }
+.brand-text { font-weight: 800; letter-spacing: .025em; }
+.pynex-edition-tag {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  margin-left: 2px; padding: 3px 7px; border-radius: 999px;
+  border: 1px solid rgba(79, 140, 255, .32);
+  background: rgba(79, 140, 255, .10); color: var(--accent-ink);
+  font-size: 9px; font-weight: 800; letter-spacing: .09em; line-height: 1.35;
+}
+@media (max-width: 700px) { .pynex-edition-tag { display: none; } }

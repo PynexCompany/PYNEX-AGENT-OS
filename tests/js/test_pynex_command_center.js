@@ -1,0 +1,14 @@
+"use strict";
+const fs = require("fs");
+const vm = require("vm");
+const source = fs.readFileSync(require("path").join(__dirname, "../../dashboard/pynex-command-center.js"), "utf8");
+const document = { readyState: "loading", addEventListener() {} };
+const window = { document };
+vm.runInNewContext(source, { window, document, fetch() {}, console, setInterval, clearInterval });
+const api = window.PynexCommandCenter;
+if (!api) throw new Error("PYNEX Command Center API was not initialized");
+if (api.escapeHTML('<script "x">&\'') !== "&lt;script &quot;x&quot;&gt;&amp;&#39;") throw new Error("HTML escaping failed");
+const agents = api.normalizeAgents([{ slug: "alpha", name: "Alpha" }, null, {}, { slug: "", name: "Empty" }, { slug: "beta" }]);
+if (agents.length !== 2 || agents[0].slug !== "alpha" || agents[1].slug !== "beta") throw new Error("Agent normalization failed");
+if (api.labels.running !== "Running" || api.labels.needs_you !== "Needs your input") throw new Error("Status labels missing");
+console.log("ok - PYNEX Command Center helpers");
