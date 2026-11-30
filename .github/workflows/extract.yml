@@ -1,5 +1,5 @@
 
-name: Extract PYNEX AGENT OS
+name: Extract Project ZIP
 
 on:
   workflow_dispatch:
@@ -12,29 +12,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract project
         run: |
-          mkdir -p extracted
-          unzip -o "project.zip" -d extracted
+          mkdir -p output
+          unzip -q project.zip -d output
 
-      - name: Move project files to root
+      - name: Move files to repository root
         run: |
-          shopt -s dotglob
-          find extracted -mindepth 1 -maxdepth 1 -exec mv -t . -- {} +
+          shopt -s dotglob nullglob
+          find output -mindepth 1 -maxdepth 1 \
+            -exec mv -t . -- {} +
 
-      - name: Remove ZIP
-        run: rm -f "project.zip"
+      - name: Remove ZIP and temporary directory
+        run: |
+          rm -f project.zip
+          rm -rf output
 
-      - name: Cleanup
-        run: rm -rf extracted
-
-      - name: Commit changes
+      - name: Commit project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract PYNEX AGENT OS"
+          git commit -m "Import complete project"
           git push
